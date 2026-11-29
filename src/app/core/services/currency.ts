@@ -11,10 +11,14 @@ export class Currency {
     });
 
   readonly rates = this._rates.asReadonly();
-  
+
   readonly sortedRates = computed(
     () => Object
       .entries(this.rates())
       .sort(([a], [b]) => a.localeCompare(b))
   );
+
+  updateRate(symbol: string, rate: number): void {
+    this._rates.update(current => ({ ...current, [symbol]: rate }));
+  }
 }

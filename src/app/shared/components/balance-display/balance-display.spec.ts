@@ -7,6 +7,7 @@ import { BalanceDisplay } from './balance-display';
 describe('BalanceDisplay', () => {
   let component: BalanceDisplay;
   let fixture: ComponentFixture<BalanceDisplay>;
+  let element: HTMLElement;
 
   beforeEach(async () => {
     registerLocaleData(localeIt);
@@ -16,7 +17,7 @@ describe('BalanceDisplay', () => {
 
     fixture = TestBed.createComponent(BalanceDisplay);
     component = fixture.componentInstance;
-    // Gli input required vanno passati prima del primo render
+    element = fixture.nativeElement as HTMLElement;
     fixture.componentRef.setInput('balance', 12450);
     fixture.componentRef.setInput('accountName', 'Conto Principale');
     fixture.componentRef.setInput('lastUpdate', '2026-05-07T10:30:00');
@@ -28,8 +29,26 @@ describe('BalanceDisplay', () => {
     expect(component).toBeTruthy();
   });
 
-  it('mostra il saldo formattato', () => {
-    const text = (fixture.nativeElement as HTMLElement).textContent;
-    expect(text).toContain('€ 12.450,00');
+  it('mostra il saldo formattato con BankCurrencyPipe', () => {
+    expect(element.querySelector('.balance')?.textContent?.trim()).toBe('€ 12.450,00');
+  });
+
+  it('non mostra l avviso con saldo positivo', () => {
+    expect(element.textContent).not.toContain('Saldo negativo');
+  });
+
+  it('mostra l avviso "Saldo negativo" se il saldo è minore di zero', async () => {
+    fixture.componentRef.setInput('balance', -50);
+    await fixture.whenStable();
+    expect(element.textContent).toContain('Saldo negativo');
+  });
+
+  it('il click su "Aggiorna" emette refreshRequested', () => {
+    const emitted = vi.fn();
+    component.refreshRequested.subscribe(emitted);
+
+    element.querySelector<HTMLButtonElement>('button')!.click();
+
+    expect(emitted).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 
@@ -14,6 +16,8 @@ describe('TransferForm', () => {
       imports: [TransferForm],
       providers: [
         provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
         { provide: IbanValidatorService, useValue: { validateUnique: () => of(null) } },
       ],
     }).compileComponents();
@@ -23,18 +27,34 @@ describe('TransferForm', () => {
     await fixture.whenStable();
   });
 
-  it('il form vuoto non è valido e il pulsante Invia è disabilitato', () => {
+  it('il form è invalido quando è vuoto', () => {
     expect(component.form.invalid).toBe(true);
+  });
+
+  it('l IBAN IT123 non passa la validazione pattern', () => {
+    const iban = component.form.controls.recipientIban;
+    iban.setValue('IT123');
+    expect(iban.hasError('pattern')).toBe(true);
+  });
+
+  it('l IBAN IT60X0542811101000000123456 passa la validazione pattern', () => {
+    const iban = component.form.controls.recipientIban;
+    iban.setValue('IT60X0542811101000000123456');
+    expect(iban.hasError('pattern')).toBe(false);
+    expect(iban.valid).toBe(true);
+  });
+
+  it('il pulsante Invia è disabilitato se il form è invalido', () => {
     const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('button[type=submit]');
     expect(button?.disabled).toBe(true);
   });
 
-  it('rifiuta un IBAN con formato sbagliato', () => {
-    const iban = component.form.controls.recipientIban;
-    iban.setValue('IT123');
-    expect(iban.hasError('pattern')).toBe(true);
-    iban.setValue('IT68D0300203280000400162854');
-    expect(iban.hasError('pattern')).toBe(false);
+  it('un importo maggiore di 50.000 fallisce il validatore max', () => {
+    const amount = component.form.controls.amount;
+    amount.setValue(50000.01);
+    expect(amount.hasError('max')).toBe(true);
+    amount.setValue(50000);
+    expect(amount.hasError('max')).toBe(false);
   });
 
   it('rifiuta una data nel passato', () => {
@@ -43,7 +63,7 @@ describe('TransferForm', () => {
     expect(date.hasError('pastDate')).toBe(true);
   });
 
-  it('con tutti i campi corretti il form è valido', () => {
+  it('con tutti i campi corretti il pulsante Invia si abilita', async () => {
     const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
     component.form.setValue({
       recipientName: 'Giulia Bianchi',
@@ -52,7 +72,10 @@ describe('TransferForm', () => {
       description: 'Affitto',
       executionDate: tomorrow,
     });
+    await fixture.whenStable();
+    const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('button[type=submit]');
     expect(component.form.valid).toBe(true);
+    expect(button?.disabled).toBe(false);
   });
 
   it('segnala modifiche non salvate quando il form è dirty', () => {

@@ -1,0 +1,27 @@
+<section class="customer-search">
+  <h2>Cerca cliente</h2>
+  <input type="search" [formControl]="searchControl" placeholder="Nome, cognome o codice fiscale" />
+
+  @if (results().loading) {
+    <p class="spinner" role="status">Caricamento…</p>
+  } @else {
+    <ul class="results">
+      @for (customer of results().customers; track customer.id) {
+        <li class="customer">
+          <span>{{ customer.firstName }} {{ customer.lastName }}</span>
+          <span class="fiscal-code">{{ customer.fiscalCode }}</span>
+          @switch (customer.accountType) {
+            @case ('PRIVATE') {
+              <span class="badge badge--private">PRIVATE</span>
+            }
+            @case ('BUSINESS') {
+              <span class="badge badge--business">BUSINESS</span>
+            }
+          }
+        </li>
+      } @empty {
+        <li class="empty">Nessun cliente trovato</li>
+      }
+    </ul>
+  }
+</section>

@@ -16,3 +16,17 @@ header{
   align-items: center;
   gap: 1rem;
 }
+.nav {
+  display: flex;
+  gap: 1rem;
+
+  a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  a.active {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,43 @@
+.customer-search input {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+}
+
+.customer {
+  display: grid;
+  grid-template-columns: 1fr 180px 90px;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.fiscal-code {
+  font-family: monospace;
+  color: #475467;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.badge--private {
+  background: #e0ecff;
+}
+
+.badge--business {
+  background: #fff1d6;
+}
+
+.spinner,
+.empty {
+  color: #667085;
+}

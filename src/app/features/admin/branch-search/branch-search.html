@@ -1,0 +1,15 @@
+<section class="branch-search">
+  <h2>Cerca filiale</h2>
+  <input type="search" [formControl]="searchControl" placeholder="Es. Milano, Brera, Roma..." />
+
+  <ul class="results">
+    @for (branch of branches(); track branch.id) {
+      <li class="branch">
+        <strong>{{ branch.name }}</strong>
+        <span>{{ branch.address }} — {{ branch.city }}</span>
+      </li>
+    } @empty {
+      <li class="empty">Nessuna filiale trovata</li>
+    }
+  </ul>
+</section>

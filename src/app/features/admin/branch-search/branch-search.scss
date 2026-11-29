@@ -1,0 +1,26 @@
+.branch-search input {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+}
+
+.branch {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  border-bottom: 1px solid #eaecf0;
+
+  span {
+    color: #667085;
+  }
+}
+
+.empty {
+  padding: 16px 0;
+  color: #667085;
+}

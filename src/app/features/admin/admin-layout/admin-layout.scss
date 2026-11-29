@@ -1,0 +1,13 @@
+.admin {
+  padding: 16px;
+}
+
+.admin-nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  a.active {
+    font-weight: 600;
+  }
+}

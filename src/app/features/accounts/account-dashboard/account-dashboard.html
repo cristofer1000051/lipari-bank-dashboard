@@ -1,0 +1,19 @@
+<main class="account-dashboard">
+  <h1>{{ title }}</h1>
+
+  @if (accounts(); as accounts) {
+    <ul class="accounts">
+      @for (account of accounts; track account.id) {
+        <li class="account">
+          <span class="name">{{ account.name }}</span>
+          <span class="iban">{{ account.iban }}</span>
+          <span class="balance">{{ account.balance | bankCurrency }}</span>
+        </li>
+      } @empty {
+        <li class="empty">Nessun conto trovato</li>
+      }
+    </ul>
+  } @else {
+    <p role="status">Caricamento conti…</p>
+  }
+</main>

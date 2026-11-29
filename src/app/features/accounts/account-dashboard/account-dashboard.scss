@@ -1,0 +1,30 @@
+.account-dashboard {
+  padding: 16px;
+}
+
+.accounts {
+  list-style: none;
+  padding: 0;
+}
+
+.account {
+  display: grid;
+  grid-template-columns: 1fr 260px 140px;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.iban {
+  font-family: monospace;
+  color: #475467;
+}
+
+.balance {
+  text-align: right;
+  font-weight: 600;
+}
+
+.empty {
+  color: #667085;
+}

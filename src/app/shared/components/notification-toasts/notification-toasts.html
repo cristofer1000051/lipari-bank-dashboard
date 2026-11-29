@@ -1,0 +1,8 @@
+<div class="toasts toasts--{{ notifications.position }}" aria-live="polite">
+  @for (notification of notifications.visible(); track notification.id) {
+    <div class="toast toast--{{ notification.type }}" role="status">
+      <span>{{ notification.message }}</span>
+      <button type="button" aria-label="Chiudi" (click)="notifications.dismiss(notification.id)">×</button>
+    </div>
+  }
+</div>

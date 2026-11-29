@@ -51,7 +51,14 @@ export const routes: Routes = [
     path: 'transfer/new',
     canActivate: [authGuard],
     canDeactivate: [unsavedChangesGuard],
-    loadComponent: () => import('./features/transfers/new-transfer/new-transfer').then(m => m.NewTransfer),
+    loadComponent: () => import('./features/transfers/transfer-form/transfer-form').then(m => m.TransferForm),
+  },
+  {
+    path: 'transfer/multiple',
+    canActivate: [authGuard],
+    canDeactivate: [unsavedChangesGuard],
+    loadComponent: () =>
+      import('./features/transfers/multi-transfer-form/multi-transfer-form').then(m => m.MultiTransferForm),
   },
   {
     path: 'admin',

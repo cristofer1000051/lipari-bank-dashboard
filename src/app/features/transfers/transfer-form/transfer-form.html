@@ -1,0 +1,85 @@
+<main class="transfer">
+  <h1>Nuovo bonifico</h1>
+  <p><a routerLink="/transfer/multiple">Devi pagare più beneficiari? Usa il bonifico multiplo</a></p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>
+      Beneficiario
+      <input type="text" formControlName="recipientName" autocomplete="name" />
+    </label>
+    @if (showError('recipientName')) {
+      <p class="error">
+        @if (form.controls.recipientName.hasError('required')) {
+          Il nome del beneficiario è obbligatorio.
+        } @else {
+          Inserisci almeno 3 caratteri.
+        }
+      </p>
+    }
+
+    <label>
+      IBAN
+      <input type="text" formControlName="recipientIban" placeholder="IT60X0542811101000000123456" />
+    </label>
+    @if (form.controls.recipientIban.pending) {
+      <p class="pending" role="status">Verifica IBAN in corso…</p>
+    }
+    @if (showError('recipientIban')) {
+      <p class="error">
+        @if (form.controls.recipientIban.hasError('required')) {
+          L'IBAN è obbligatorio.
+        } @else if (form.controls.recipientIban.hasError('pattern')) {
+          Formato non valido: IT + 2 cifre + 1 lettera + 22 cifre.
+        } @else if (form.controls.recipientIban.hasError('duplicated')) {
+          Questo IBAN è già stato usato.
+        }
+      </p>
+    }
+
+    <label>
+      Importo (€)
+      <input type="number" formControlName="amount" min="0.01" max="50000" step="0.01" />
+    </label>
+    @if (showError('amount')) {
+      <p class="error">
+        @if (form.controls.amount.hasError('required')) {
+          L'importo è obbligatorio.
+        } @else if (form.controls.amount.hasError('min')) {
+          L'importo minimo è 0,01 €.
+        } @else {
+          L'importo massimo è 50.000 €.
+        }
+      </p>
+    }
+
+    <label>
+      Causale
+      <input type="text" formControlName="description" maxlength="140" />
+    </label>
+    @if (showError('description')) {
+      <p class="error">
+        @if (form.controls.description.hasError('required')) {
+          La causale è obbligatoria.
+        } @else {
+          Massimo 140 caratteri.
+        }
+      </p>
+    }
+
+    <label>
+      Data di esecuzione
+      <input type="date" formControlName="executionDate" />
+    </label>
+    @if (showError('executionDate')) {
+      <p class="error">
+        @if (form.controls.executionDate.hasError('required')) {
+          La data è obbligatoria.
+        } @else {
+          La data non può essere nel passato.
+        }
+      </p>
+    }
+
+    <button type="submit" [disabled]="form.invalid || form.pending">Invia</button>
+  </form>
+</main>

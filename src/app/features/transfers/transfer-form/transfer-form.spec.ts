@@ -1,0 +1,63 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+
+import { TransferForm } from './transfer-form';
+import { IbanValidatorService } from '../../../core/forms/iban-validator.service';
+
+describe('TransferForm', () => {
+  let fixture: ComponentFixture<TransferForm>;
+  let component: TransferForm;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [TransferForm],
+      providers: [
+        provideRouter([]),
+        { provide: IbanValidatorService, useValue: { validateUnique: () => of(null) } },
+      ],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(TransferForm);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('il form vuoto non è valido e il pulsante Invia è disabilitato', () => {
+    expect(component.form.invalid).toBe(true);
+    const button = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('button[type=submit]');
+    expect(button?.disabled).toBe(true);
+  });
+
+  it('rifiuta un IBAN con formato sbagliato', () => {
+    const iban = component.form.controls.recipientIban;
+    iban.setValue('IT123');
+    expect(iban.hasError('pattern')).toBe(true);
+    iban.setValue('IT68D0300203280000400162854');
+    expect(iban.hasError('pattern')).toBe(false);
+  });
+
+  it('rifiuta una data nel passato', () => {
+    const date = component.form.controls.executionDate;
+    date.setValue('2020-01-01');
+    expect(date.hasError('pastDate')).toBe(true);
+  });
+
+  it('con tutti i campi corretti il form è valido', () => {
+    const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    component.form.setValue({
+      recipientName: 'Giulia Bianchi',
+      recipientIban: 'IT68D0300203280000400162854',
+      amount: 150,
+      description: 'Affitto',
+      executionDate: tomorrow,
+    });
+    expect(component.form.valid).toBe(true);
+  });
+
+  it('segnala modifiche non salvate quando il form è dirty', () => {
+    expect(component.hasUnsavedChanges()).toBe(false);
+    component.form.controls.recipientName.markAsDirty();
+    expect(component.hasUnsavedChanges()).toBe(true);
+  });
+});

@@ -11,7 +11,7 @@ import { NotificationService } from './core/notifications/notification.service';
 import { AdminLayout } from './features/admin/admin-layout/admin-layout';
 import { AccountDashboard } from './features/accounts/account-dashboard/account-dashboard';
 import { AccountMovements } from './features/movements/account-movements/account-movements';
-import { NewTransfer } from './features/transfers/new-transfer/new-transfer';
+import { TransferForm } from './features/transfers/transfer-form/transfer-form';
 import { AccountRepository } from './core/repositories/account.repository';
 import { PrivateAccountRepository } from './core/repositories/private-account.repository';
 import { BusinessAccountRepository } from './core/repositories/business-account.repository';
@@ -85,7 +85,7 @@ describe('app routes', () => {
     auth.login('customer');
     const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
     const harness = await RouterTestingHarness.create();
-    const transfer = await harness.navigateByUrl('/transfer/new', NewTransfer);
+    const transfer = await harness.navigateByUrl('/transfer/new', TransferForm);
     vi.spyOn(transfer, 'hasUnsavedChanges').mockReturnValue(true);
 
     await harness.navigateByUrl('/dashboard');

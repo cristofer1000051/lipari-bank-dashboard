@@ -1,0 +1,65 @@
+<main class="transfer">
+  <h1>Bonifico multiplo</h1>
+  <p><a routerLink="/transfer/new">Torna al bonifico singolo</a></p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label>
+      Causale
+      <input type="text" formControlName="description" maxlength="140" />
+    </label>
+    @if (form.controls.description.invalid && (form.controls.description.touched || submitted())) {
+      <p class="error">La causale è obbligatoria (massimo 140 caratteri).</p>
+    }
+
+    <label>
+      Data di esecuzione
+      <input type="date" formControlName="executionDate" />
+    </label>
+    @if (form.controls.executionDate.invalid && (form.controls.executionDate.touched || submitted())) {
+      <p class="error">Inserisci una data di oggi o futura.</p>
+    }
+
+    <h2>Beneficiari</h2>
+    <div formArrayName="beneficiaries" class="beneficiaries">
+      @for (row of beneficiaries.controls; track row; let i = $index) {
+        <fieldset [formGroupName]="i">
+          <legend>Beneficiario {{ i + 1 }}</legend>
+
+          <label>
+            Nome
+            <input type="text" formControlName="name" />
+          </label>
+          @if (showError(i, 'name')) {
+            <p class="error">Nome obbligatorio, almeno 3 caratteri.</p>
+          }
+
+          <label>
+            IBAN
+            <input type="text" formControlName="iban" />
+          </label>
+          @if (showError(i, 'iban')) {
+            <p class="error">IBAN italiano non valido.</p>
+          }
+
+          <label>
+            Importo (€)
+            <input type="number" formControlName="amount" min="0.01" max="50000" step="0.01" />
+          </label>
+          @if (showError(i, 'amount')) {
+            <p class="error">Importo tra 0,01 € e 50.000 €.</p>
+          }
+
+          <button type="button" (click)="removeBeneficiary(i)" [disabled]="beneficiaries.length === 1">
+            Rimuovi
+          </button>
+        </fieldset>
+      }
+    </div>
+
+    <button type="button" (click)="addBeneficiary()">Aggiungi beneficiario</button>
+
+    <p class="total">Totale: <strong>{{ totalAmount() | bankCurrency }}</strong></p>
+
+    <button type="submit" [disabled]="form.invalid">Invia</button>
+  </form>
+</main>

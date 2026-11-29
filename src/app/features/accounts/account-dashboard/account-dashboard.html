@@ -1,11 +1,11 @@
 <main class="account-dashboard">
-  <h1>{{ title }}</h1>
+  <h1>{{ title() }}</h1>
 
   @if (accounts(); as accounts) {
     <ul class="accounts">
       @for (account of accounts; track account.id) {
         <li class="account">
-          <span class="name">{{ account.name }}</span>
+          <a class="name" [routerLink]="['/accounts', account.id]">{{ account.name }}</a>
           <span class="iban">{{ account.iban }}</span>
           <span class="balance">{{ account.balance | bankCurrency }}</span>
         </li>

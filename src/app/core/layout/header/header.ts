@@ -1,7 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { NotificationBell } from '../../../shared/components/notification-bell/notification-bell';
-import { NotificationService } from '../../notifications/notification.service';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -9,12 +9,15 @@ import { NotificationService } from '../../notifications/notification.service';
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
-export class Header implements OnInit {
-  private readonly notifications = inject(NotificationService);
+export class Header {
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
-  protected readonly userName = 'Mario Rossi';
+  protected readonly user = this.auth.currentUser;
+  protected readonly isAdmin = computed(() => this.user()?.role === 'admin');
 
-  ngOnInit(): void {
-    this.notifications.success(`Benvenuto, ${this.userName}`);
+  logout(): void {
+    this.auth.logout();
+    this.router.navigateByUrl('/login');
   }
 }

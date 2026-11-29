@@ -1,5 +1,11 @@
 <section class="admin">
   <h1>Amministrazione</h1>
+
+  <label class="maintenance">
+    <input type="checkbox" [checked]="maintenance.maintenanceMode()" (change)="toggleMaintenance($event)" />
+    Modalità manutenzione
+  </label>
+
   <nav class="admin-nav">
     <a routerLink="branches" routerLinkActive="active">Filiali</a>
     <a routerLink="customers" routerLinkActive="active">Clienti</a>

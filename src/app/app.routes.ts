@@ -1,40 +1,65 @@
 import { Routes } from '@angular/router';
-import { Home } from './features/home/home';
-import { BranchSearch } from './features/admin/branch-search/branch-search';
-import { CustomerSearch } from './features/admin/customer-search/customer-search';
-import { AdminLayout } from './features/admin/admin-layout/admin-layout';
-import { AccountDashboard } from './features/accounts/account-dashboard/account-dashboard';
+import { authGuard } from './core/auth/auth.guard';
+import { roleGuard } from './core/auth/role.guard';
+import { maintenanceGuard } from './core/maintenance/maintenance.guard';
+import { unsavedChangesGuard } from './core/forms/unsaved-changes.guard';
 import { AccountRepository } from './core/repositories/account.repository';
 import { PrivateAccountRepository } from './core/repositories/private-account.repository';
 import { BusinessAccountRepository } from './core/repositories/business-account.repository';
-import { NOTIFICATION_TOKEN } from './core/notifications/notification.config';
-import { NotificationService } from './core/notifications/notification.service';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: Home },
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: 'login', loadComponent: () => import('./features/auth/login/login').then(m => m.Login) },
+  {
+    path: 'maintenance',
+    loadComponent: () => import('./features/maintenance/maintenance-page').then(m => m.MaintenancePage),
+  },
+  {
+    path: 'dashboard',
+    canActivate: [authGuard, maintenanceGuard],
+    loadComponent: () =>
+      import('./features/dashboard/dashboard-page/dashboard-page').then(m => m.DashboardPage),
+  },
+  {
+    path: 'accounts/:id',
+    canActivate: [authGuard, maintenanceGuard],
+    loadComponent: () =>
+      import('./features/movements/account-movements/account-movements').then(m => m.AccountMovements),
+  },
+  {
+    path: 'profile',
+    canActivate: [authGuard, maintenanceGuard],
+    loadComponent: () => import('./features/profile/user-profile').then(m => m.UserProfile),
+  },
   {
     path: 'private',
+    canActivate: [authGuard],
     providers: [{ provide: AccountRepository, useClass: PrivateAccountRepository }],
-    children: [{ path: '', component: AccountDashboard, data: { title: 'Area Privati' } }],
+    loadComponent: () =>
+      import('./features/accounts/account-dashboard/account-dashboard').then(m => m.AccountDashboard),
+    data: { title: 'Area Privati' },
   },
   {
     path: 'business',
+    canActivate: [authGuard],
     providers: [{ provide: AccountRepository, useClass: BusinessAccountRepository }],
-    children: [{ path: '', component: AccountDashboard, data: { title: 'Area Business' } }],
+    loadComponent: () =>
+      import('./features/accounts/account-dashboard/account-dashboard').then(m => m.AccountDashboard),
+    data: { title: 'Area Business' },
+  },
+  {
+    path: 'transfer/new',
+    canActivate: [authGuard],
+    canDeactivate: [unsavedChangesGuard],
+    loadComponent: () => import('./features/transfers/new-transfer/new-transfer').then(m => m.NewTransfer),
   },
   {
     path: 'admin',
-    component: AdminLayout,
-    providers: [
-      { provide: NOTIFICATION_TOKEN, useValue: { position: 'top-right', duration: 5000, maxVisible: 5 } },
-      NotificationService,
-    ],
-    children: [
-      { path: '', redirectTo: 'branches', pathMatch: 'full' },
-      { path: 'branches', component: BranchSearch },
-      { path: 'customers', component: CustomerSearch },
-    ],
+    canActivate: [authGuard, roleGuard('admin')],
+    loadChildren: () => import('./features/admin/admin.routes').then(m => m.ADMIN_ROUTES),
   },
-  { path: '**', redirectTo: 'home' },
+  {
+    path: '**',
+    loadComponent: () => import('./features/not-found/not-found-page').then(m => m.NotFoundPage),
+  },
 ];

@@ -1,12 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { AccountRepository } from '../../../core/repositories/account.repository';
 import { BankCurrencyPipe } from '../../../shared/pipes/bank-currency-pipe';
 
 @Component({
   selector: 'app-account-dashboard',
-  imports: [BankCurrencyPipe],
+  imports: [BankCurrencyPipe, RouterLink],
   templateUrl: './account-dashboard.html',
   styleUrl: './account-dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,6 +14,6 @@ import { BankCurrencyPipe } from '../../../shared/pipes/bank-currency-pipe';
 export class AccountDashboard {
   private readonly repository = inject(AccountRepository);
 
-  protected readonly title: string = inject(ActivatedRoute).snapshot.data['title'] ?? 'Conti';
+  readonly title = input('Conti');
   protected readonly accounts = toSignal(this.repository.findAll());
 }

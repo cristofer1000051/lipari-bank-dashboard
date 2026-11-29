@@ -3,17 +3,26 @@
         <div class="logo">
             Lipari Bank
         </div>
-        <nav class="nav">
-            <a routerLink="/home" routerLinkActive="active">Home</a>
-            <a routerLink="/private" routerLinkActive="active">Privati</a>
-            <a routerLink="/business" routerLinkActive="active">Business</a>
-            <a routerLink="/admin" routerLinkActive="active">Admin</a>
-        </nav>
+        @if (user()) {
+            <nav class="nav">
+                <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+                <a routerLink="/private" routerLinkActive="active">Privati</a>
+                <a routerLink="/business" routerLinkActive="active">Business</a>
+                <a routerLink="/transfer/new" routerLinkActive="active">Bonifico</a>
+                <a routerLink="/profile" routerLinkActive="active">Profilo</a>
+                @if (isAdmin()) {
+                    <a routerLink="/admin" routerLinkActive="active">Admin</a>
+                }
+            </nav>
+        }
     </div>
     <div class="header-right">
-        <app-notification-bell></app-notification-bell>
-        <div class="user-profile">
-            <span class="user-name">{{ userName }}</span>
-        </div>
+        @if (user(); as user) {
+            <app-notification-bell></app-notification-bell>
+            <div class="user-profile">
+                <span class="user-name">{{ user.firstName }} {{ user.lastName }}</span>
+            </div>
+            <button type="button" class="logout" (click)="logout()">Esci</button>
+        }
     </div>
 </header>

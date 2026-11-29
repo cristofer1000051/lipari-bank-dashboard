@@ -1,0 +1,17 @@
+<div class="filters">
+  <label>
+    Cerca
+    <input type="search" placeholder="es. affitto" [value]="searchTerm()" (input)="onSearch($event)" />
+  </label>
+
+  <label>
+    Categoria
+    <select [value]="selectedCategory()" (change)="onCategoryChange($event)">
+      @for (category of categories; track category) {
+        <option [value]="category">{{ category }}</option>
+      }
+    </select>
+  </label>
+</div>
+
+<app-movement-list [movements]="filtered()" (movementSelected)="onMovementSelected($event)" />

@@ -1,3 +1,13 @@
-<input type="number" [ngModel]="amount()" (ngModelChange)="amount.set($event)"> + <select>
-    {{ convertedAmount() }}
-</select>
+<label>
+  Importo in EUR
+  <input type="number" [ngModel]="amount()" (ngModelChange)="amount.set($event)">
+</label>
+<label>
+  Valuta di destinazione
+  <select [ngModel]="selectedCurrency()" (ngModelChange)="selectedCurrency.set($event)">
+    @for (rate of currency.sortedRates(); track rate[0]) {
+      <option [value]="rate[0]">{{ rate[0] }}</option>
+    }
+  </select>
+</label>
+<p>Risultato: <output aria-live="polite">{{ convertedAmount() }} {{ selectedCurrency() }}</output></p>

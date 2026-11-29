@@ -1,0 +1,35 @@
+.movements {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.movement {
+  display: grid;
+  grid-template-columns: 24px 100px 1fr 80px 120px;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eaecf0;
+  cursor: pointer;
+}
+
+.icon--credit {
+  color: #067647;
+}
+
+.icon--debit {
+  color: #b42318;
+}
+
+.category {
+  color: #667085;
+}
+
+.amount {
+  text-align: right;
+}
+
+.empty {
+  padding: 16px 0;
+  color: #667085;
+}

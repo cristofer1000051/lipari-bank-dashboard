@@ -1,0 +1,11 @@
+@if (account(); as account) {
+  <p class="iban">IBAN: {{ account.iban }}</p>
+  <app-balance-display
+    [balance]="account.balance"
+    [accountName]="account.name"
+    [lastUpdate]="account.lastUpdate"
+    [accountType]="account.type"
+    (refreshRequested)="onRefresh()" />
+} @else {
+  <p>Conto non trovato.</p>
+}

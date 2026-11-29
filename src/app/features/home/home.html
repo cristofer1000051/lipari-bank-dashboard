@@ -1,0 +1,24 @@
+<main>
+  <h1>Benvenuto in Lipari Bank</h1>
+  <p>La tua panoramica su conti, movimenti, cambi e investimenti.</p>
+
+  <section aria-labelledby="account-title">
+    <h2 id="account-title">Il tuo conto</h2>
+    <app-account-summary-card accountId="ACC-001" />
+  </section>
+
+  <section aria-labelledby="movements-title">
+    <h2 id="movements-title">Movimenti</h2>
+    <app-account-movements />
+  </section>
+
+  <section aria-labelledby="currency-title">
+    <h2 id="currency-title">Convertitore di valuta</h2>
+    <app-currency-converter></app-currency-converter>
+  </section>
+
+  <section aria-labelledby="investments-title">
+    <h2 id="investments-title">Investimenti</h2>
+    <app-ticker-widget></app-ticker-widget>
+  </section>
+</main>

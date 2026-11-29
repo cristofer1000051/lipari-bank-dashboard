@@ -1,0 +1,20 @@
+<article class="card">
+  <header class="card__head">
+    <h3>{{ accountName() }}</h3>
+    <span class="badge" [class.badge--business]="accountType() === 'BUSINESS'">
+      {{ accountType() }}
+    </span>
+  </header>
+
+  <p class="balance" [class.balance--negative]="balance() < 0">
+    {{ balance() | bankCurrency }}
+  </p>
+
+  @if (balance() < 0) {
+    <p class="warning" role="alert">⚠ Saldo negativo</p>
+  }
+
+  <p class="update">Aggiornato: {{ lastUpdate() | date: 'short' : '' : 'it' }}</p>
+
+  <button type="button" (click)="onRefreshClick()">Aggiorna</button>
+</article>

@@ -12,7 +12,7 @@
       "id": "ACC-001",
       "name": "Conto Principale",
       "type": "PRIVATE",
-      "balance": 12450.00,
+      "balance": 12450,
       "iban": "IT68D0300203280000400162854",
       "lastUpdate": "2026-05-07T10:30:00Z"
     },
@@ -20,7 +20,7 @@
       "id": "ACC-002",
       "name": "Conto Business",
       "type": "BUSINESS",
-      "balance": 87320.50,
+      "balance": 87320.5,
       "iban": "IT60X0542811101000000123456",
       "lastUpdate": "2026-05-07T09:15:00Z"
     }
@@ -31,7 +31,7 @@
       "accountId": "ACC-001",
       "date": "2026-04-15",
       "description": "Stipendio Aprile",
-      "amount": 2500.00,
+      "amount": 2500,
       "type": "CREDIT",
       "category": "Lavoro"
     },
@@ -40,9 +40,10 @@
       "accountId": "ACC-001",
       "date": "2026-04-16",
       "description": "Affitto Aprile",
-      "amount": -850.00,
+      "amount": -850,
       "type": "DEBIT",
-      "category": "Casa"
+      "category": "Casa",
+      "note": "<b>Urgente</b>: pagare entro il 16"
     },
     {
       "id": "MOV-003",
@@ -55,26 +56,88 @@
     },
     {
       "id": "MOV-004",
+      "accountId": "ACC-001",
+      "date": "2026-04-22",
+      "description": "Bolletta luce",
+      "amount": -92.4,
+      "type": "DEBIT",
+      "category": "Casa",
+      "note": "Nota importata <img src=x onerror=\"alert(1)\">"
+    },
+    {
+      "id": "MOV-005",
+      "accountId": "ACC-001",
+      "date": "2026-04-25",
+      "description": "Rimborso spese trasferta",
+      "amount": 150,
+      "type": "CREDIT",
+      "category": "Lavoro",
+      "note": "<i>Trasferta Milano</i>"
+    },
+    {
+      "id": "MOV-006",
+      "accountId": "ACC-001",
+      "date": "2026-04-28",
+      "description": "Farmacia",
+      "amount": -23.9,
+      "type": "DEBIT",
+      "category": "Spese"
+    },
+    {
+      "id": "MOV-007",
       "accountId": "ACC-002",
       "date": "2026-04-22",
       "description": "Fattura cliente Verdi SRL",
-      "amount": 4200.00,
+      "amount": 4200,
       "type": "CREDIT",
       "category": "Lavoro"
     },
     {
-      "id": "MOV-005",
+      "id": "MOV-008",
       "accountId": "ACC-002",
       "date": "2026-04-25",
       "description": "Pagamento fornitore Bianchi SPA",
-      "amount": -1850.00,
+      "amount": -1850,
       "type": "DEBIT",
       "category": "Lavoro"
+    },
+    {
+      "id": "MOV-009",
+      "accountId": "ACC-003",
+      "date": "2026-04-30",
+      "description": "Giroconto risparmio",
+      "amount": 300,
+      "type": "CREDIT",
+      "category": "Spese"
+    },
+    {
+      "id": "MOV-010",
+      "accountId": "ACC-004",
+      "date": "2026-04-18",
+      "description": "Affitto studio",
+      "amount": -1200,
+      "type": "DEBIT",
+      "category": "Casa"
     }
   ],
   "branches": [
-    { "id": "BR-001", "name": "Filiale Milano Centro", "city": "Milano", "address": "Via Roma 1" },
-    { "id": "BR-002", "name": "Filiale Roma EUR", "city": "Roma", "address": "Viale Europa 100" },
-    { "id": "BR-003", "name": "Filiale Torino Crocetta", "city": "Torino", "address": "Corso Re Umberto 50" }
+    {
+      "id": "BR-001",
+      "name": "Filiale Milano Centro",
+      "city": "Milano",
+      "address": "Via Roma 1"
+    },
+    {
+      "id": "BR-002",
+      "name": "Filiale Roma EUR",
+      "city": "Roma",
+      "address": "Viale Europa 100"
+    },
+    {
+      "id": "BR-003",
+      "name": "Filiale Torino Crocetta",
+      "city": "Torino",
+      "address": "Corso Re Umberto 50"
+    }
   ]
 }

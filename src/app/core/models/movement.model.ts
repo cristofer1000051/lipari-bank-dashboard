@@ -10,4 +10,5 @@ export interface Movement {
   amount: number;
   type: MovementType;
   category: MovementCategory;
+  note?: string;
 }

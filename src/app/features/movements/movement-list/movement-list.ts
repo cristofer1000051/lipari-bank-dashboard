@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { DatePipe } from '@angular/common';
 import { Movement } from '../../../core/models/movement.model';
 import { BankCurrencyPipe } from '../../../shared/pipes/bank-currency-pipe';
+import { MovementNote } from '../../../shared/components/movement-note/movement-note';
 
-// PRESENTATIONAL: mostra la lista che riceve, non sa da dove arrivano i dati.
 @Component({
   selector: 'app-movement-list',
-  imports: [DatePipe, BankCurrencyPipe],
+  imports: [DatePipe, BankCurrencyPipe, MovementNote],
   templateUrl: './movement-list.html',
   styleUrl: './movement-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

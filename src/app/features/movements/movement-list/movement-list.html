@@ -10,7 +10,12 @@
         }
       }
       <span class="date">{{ movement.date | date: 'dd/MM/yyyy' }}</span>
-      <span class="description">{{ movement.description }}</span>
+      <span class="description">
+        {{ movement.description }}
+        @if (movement.note) {
+          <app-movement-note [note]="movement.note" />
+        }
+      </span>
       <span class="category">{{ movement.category }}</span>
       <span class="amount">{{ movement.amount | bankCurrency }}</span>
     </li>

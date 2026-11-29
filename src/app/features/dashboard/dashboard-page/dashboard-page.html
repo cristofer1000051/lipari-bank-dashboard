@@ -14,11 +14,23 @@
 
   <section aria-labelledby="currency-title">
     <h2 id="currency-title">Convertitore di valuta</h2>
-    <app-currency-converter></app-currency-converter>
+    @defer (on idle) {
+      <app-currency-converter />
+    } @placeholder {
+      <div class="placeholder">Caricamento convertitore...</div>
+    }
   </section>
 
   <section aria-labelledby="investments-title">
     <h2 id="investments-title">Investimenti</h2>
-    <app-ticker-widget></app-ticker-widget>
+    @defer (on viewport) {
+      <app-ticker-widget />
+    } @placeholder {
+      <div class="placeholder">Caricamento ticker...</div>
+    } @loading (minimum 300ms) {
+      <div class="placeholder">Caricamento grafico...</div>
+    } @error {
+      <p class="error">Widget non disponibile</p>
+    }
   </section>
 </main>

@@ -16,4 +16,10 @@
   </label>
 </div>
 
-<app-movement-list [movements]="filtered()" (movementSelected)="onMovementSelected($event)" />
+@if (state().loading) {
+  <p role="status">Caricamento movimenti…</p>
+} @else if (state().error) {
+  <p class="error" role="alert">Impossibile caricare i movimenti. Controlla che JSON Server sia avviato.</p>
+} @else {
+  <app-movement-list [movements]="filtered()" (movementSelected)="onMovementSelected($event)" />
+}
